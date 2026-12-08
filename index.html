@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#210f16">
   <title>Театральное приглашение</title>
@@ -258,6 +258,45 @@
       height: 1px;
       clip-path: inset(50%);
       overflow: hidden;
+    }
+    @media (max-width: 600px), (pointer: coarse) and (max-width: 950px) and (max-height: 500px) {
+      body { display: block; }
+      #karina-theatre {
+        justify-items: stretch;
+        padding: 0;
+      }
+      #karina-theatre .theatre {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100svh;
+        min-height: 100dvh;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0;
+      }
+      #karina-theatre .greeting {
+        --greeting-inset: clamp(27px, 10cqi, 44px);
+        padding-top: max(28px, calc(env(safe-area-inset-top, 0px) + 12px));
+        padding-bottom: max(28px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+        padding-left: max(var(--greeting-inset), calc(env(safe-area-inset-left, 0px) + 20px));
+        padding-right: max(var(--greeting-inset), calc(env(safe-area-inset-right, 0px) + 20px));
+      }
+      #karina-theatre .open-button {
+        min-height: 50px;
+        font-size: 15px;
+      }
+      #karina-theatre .ticket {
+        --inset: clamp(23px, 7cqi, 37px);
+        --ticket-left: max(16px, env(safe-area-inset-left, 0px));
+        --ticket-right: max(16px, env(safe-area-inset-right, 0px));
+        place-self: center;
+        width: min(430px, calc(100% - var(--ticket-left) - var(--ticket-right)));
+        min-height: 390px;
+        min-height: min(390px, 80svh);
+        margin-top: max(20px, env(safe-area-inset-top, 0px));
+        margin-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+        margin-left: var(--ticket-left);
+        margin-right: var(--ticket-right);
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       #karina-theatre .drape,
