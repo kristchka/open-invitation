@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#210f16">
+  <title>Театральное приглашение</title>
+  <style>
+    html { background: #210f16; }
+    body {
+      display: grid;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="karina-theatre">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Manrope:wght@500;600;700&display=swap");
+
+    #karina-theatre {
+      display: grid;
+      justify-items: center;
+      padding: 14px 8px;
+      --display: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+      --sans: Manrope, system-ui, sans-serif;
+    }
+    #karina-theatre *,
+    #karina-theatre *::before,
+    #karina-theatre *::after { box-sizing: border-box; }
+    #karina-theatre [hidden] { display: none; }
+    #karina-theatre .theatre {
+      --curtain-progress: 0;
+      --stage: #210f16;
+      --paper: #f7f0e7;
+      --ink: #351c24;
+      --wine: #6e2d40;
+      --edge: #6e2d404d;
+      --inset: clamp(20px, 8cqi, 39px);
+      container-type: inline-size;
+      isolation: isolate;
+      position: relative;
+      display: grid;
+      width: min(100%, 462px);
+      min-height: 438px;
+      padding: 12px;
+      overflow: hidden;
+      background: var(--stage);
+      color: #f8e9df;
+      font: 500 16px/1.35 var(--sans);
+    }
+    #karina-theatre .theatre:not(.open) {
+      touch-action: pan-y;
+      user-select: none;
+    }
+    #karina-theatre .theatre > section {
+      grid-area: 1 / 1;
+      min-width: 0;
+    }
+    #karina-theatre .drape {
+      position: absolute;
+      inset-block: 0;
+      z-index: 1;
+      width: calc(50% + 1px);
+      pointer-events: none;
+      transform: translateX(calc(var(--curtain-progress) * var(--travel)))
+        scaleX(calc(1 - var(--curtain-progress) * .57));
+      transition: transform 1050ms cubic-bezier(.22, .76, .23, 1);
+    }
+    #karina-theatre .drape::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, #180810ed, #25091115 38%, #21081144 67%, #14070fed),
+        radial-gradient(ellipse at 63% 43%, #ab5a5c4d, transparent 70%),
+        repeating-linear-gradient(86deg, transparent 0 2px, #e1a3a412 2px 3px, transparent 3px 4px),
+        linear-gradient(95deg, #210c16, #3c1321 7%, #702d3f 14%, #441423 24%, #260c15 32%, #491a29 40%, #622738 53%, #3b1523 65%, #200b14 72%, #421627 81%, #64273a 91%, #300e1b 97%, #1c0912);
+    }
+    #karina-theatre .drape-left {
+      --travel: -53%;
+      inset-inline-start: 0;
+      transform-origin: left center;
+    }
+    #karina-theatre .drape-right {
+      --travel: 53%;
+      inset-inline-end: 0;
+      transform-origin: right center;
+    }
+    #karina-theatre .drape-right::before { transform: scaleX(-1); }
+    #karina-theatre .drape::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      width: 14px;
+      background: linear-gradient(90deg, transparent, #e0a1a230 76%, #10070cc7);
+    }
+    #karina-theatre .drape-left::after { inset-inline-end: 0; }
+    #karina-theatre .drape-right::after {
+      inset-inline-start: 0;
+      transform: scaleX(-1);
+    }
+    #karina-theatre .theatre.dragging .drape,
+    #karina-theatre .theatre.dragging .greeting { transition: none; }
+    #karina-theatre .greeting {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 41px var(--inset);
+      background: radial-gradient(ellipse at 30% 43%, #1f0a14a8, transparent 78%);
+      opacity: clamp(0, calc(1 - var(--curtain-progress) * 3), 1);
+      transition: opacity 280ms ease;
+    }
+    #karina-theatre .theatre.open .greeting {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #karina-theatre h2,
+    #karina-theatre p,
+    #karina-theatre dl,
+    #karina-theatre dd { margin: 0; }
+    #karina-theatre .greeting-label,
+    #karina-theatre .seat-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    #karina-theatre .greeting-label { color: #eed1c9; }
+    #karina-theatre .greeting h2 {
+      margin-top: 21px;
+      color: #fff3e9;
+      font: 600 clamp(38px, 13cqi, 59px)/.93 var(--display);
+      letter-spacing: -.038em;
+    }
+    #karina-theatre .greeting h2 em {
+      display: block;
+      margin-top: 2px;
+      color: #f2c0c3;
+      font-weight: 600;
+    }
+    #karina-theatre .open-button {
+      min-height: 46px;
+      margin-top: 34px;
+      padding: 9px 18px;
+      border: 1px solid #f1c1c598;
+      border-radius: 0;
+      background: #210d16a6;
+      color: #fff1e8;
+      font: 600 13px/1.2 var(--sans);
+      letter-spacing: .02em;
+      transition: background-color 160ms ease;
+    }
+    #karina-theatre .open-button:hover { background-color: #562639; }
+    #karina-theatre .ticket {
+      position: relative;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--ink);
+      background: var(--paper);
+      background-image: linear-gradient(145deg, #fff8f0, #f8f0e6 50%, #efe1da);
+    }
+    #karina-theatre .ticket-header { padding: clamp(36px, 10cqi, 45px) var(--inset) 21px; }
+    #karina-theatre .ticket-title {
+      font: 600 clamp(47px, 16cqi, 76px)/.79 var(--display);
+      letter-spacing: -.053em;
+    }
+    #karina-theatre .ticket-title span { display: block; }
+    #karina-theatre .ticket-title em {
+      display: block;
+      margin-top: 13px;
+      color: var(--wine);
+      font-size: clamp(22px, 6.5cqi, 30px);
+      line-height: 1;
+      letter-spacing: -.02em;
+    }
+    #karina-theatre .event-time {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-top: 20px;
+      font-size: clamp(14px, 4.1cqi, 16px);
+      font-weight: 700;
+    }
+    #karina-theatre .event-time span + span {
+      border-inline-start: 1px solid var(--edge);
+      padding-inline-start: 14px;
+    }
+    #karina-theatre .ticket-stub {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 14px;
+      align-items: end;
+      padding: 15px var(--inset) 20px;
+      border-top: 1px dashed #713a4b9e;
+    }
+    #karina-theatre .ticket-stub::before,
+    #karina-theatre .ticket-stub::after {
+      content: "";
+      position: absolute;
+      top: -7px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--stage);
+    }
+    #karina-theatre .ticket-stub::before { left: -7px; }
+    #karina-theatre .ticket-stub::after { right: -7px; }
+    #karina-theatre .section-info {
+      align-self: center;
+      color: var(--wine);
+      font-size: 12px;
+    }
+    #karina-theatre .section-info strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    #karina-theatre .seat-group {
+      justify-self: center;
+      text-align: center;
+    }
+    #karina-theatre .seat-title {
+      color: var(--wine);
+      text-indent: .15em;
+    }
+    #karina-theatre .seat-list {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1.25em);
+      margin-top: 4px;
+      font: 600 clamp(30px, 11cqi, 49px)/.9 var(--display);
+      letter-spacing: -.04em;
+    }
+    #karina-theatre .seat-list::after {
+      content: "";
+      position: absolute;
+      inset-block: 4px 0;
+      inset-inline-start: 50%;
+      width: 1px;
+      background: var(--edge);
+    }
+    #karina-theatre .reveal-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #karina-theatre .drape,
+      #karina-theatre .greeting,
+      #karina-theatre .open-button { transition: none; }
+    }
+  </style>
+
+  <div class="theatre" lang="ru" aria-label="Театральное приглашение">
+    <section class="greeting" aria-labelledby="karina-greeting">
+      <p class="greeting-label">Шесть месяцев рядом</p>
+      <h2 id="karina-greeting">У меня есть <em>планы на нас</em></h2>
+      <button class="open-button cursor-interaction" type="button" aria-controls="karina-ticket" aria-expanded="false">Раздвинуть занавес</button>
+    </section>
+
+    <section class="ticket" id="karina-ticket" aria-labelledby="karina-show" inert>
+      <div class="ticket-header">
+        <h2 class="ticket-title" id="karina-show">
+          <span>Анна</span>
+          <span>Каренина</span>
+          <em>Константин Левин</em>
+        </h2>
+        <time class="event-time" datetime="2026-12-27T19:00:00+03:00">
+          <span>27 декабря</span>
+          <span>19:00</span>
+        </time>
+      </div>
+      <div class="ticket-stub">
+        <p class="section-info">Партер <strong>6 ряд</strong></p>
+        <dl class="seat-group">
+          <dt class="seat-title">Места</dt>
+          <dd class="seat-list" aria-label="16 и 17"><span>16</span><span>17</span></dd>
+        </dl>
+      </div>
+    </section>
+
+    <div class="drape drape-left" aria-hidden="true"></div>
+    <div class="drape drape-right" aria-hidden="true"></div>
+    <p class="reveal-status" role="status"></p>
+  </div>
+
+  <script>
+    (() => {
+      const gift = document.getElementById('karina-theatre');
+      const stage = gift.querySelector('.theatre');
+      const greeting = gift.querySelector('.greeting');
+      const trigger = gift.querySelector('.open-button');
+      const ticket = gift.querySelector('.ticket');
+      const status = gift.querySelector('.reveal-status');
+      let drag = null;
+
+      function openCurtain() {
+        drag = null;
+        stage.classList.remove('dragging');
+        stage.classList.add('open');
+        stage.style.setProperty('--curtain-progress', '1');
+        trigger.setAttribute('aria-expanded', 'true');
+        greeting.inert = true;
+        ticket.inert = false;
+        status.textContent = 'Анна Каренина. Константин Левин. 27 декабря, 19:00. Партер, шестой ряд, места 16 и 17.';
+      }
+
+      function followPointer(event) {
+        if (drag?.id !== event.pointerId) return;
+
+        const horizontal = Math.abs(event.clientX - drag.x);
+        const vertical = Math.abs(event.clientY - drag.y);
+        if (!drag.started && (horizontal < 8 || horizontal <= vertical)) return;
+
+        drag.started = true;
+        drag.progress = Math.min(1, horizontal / drag.travel);
+        stage.classList.add('dragging');
+        stage.style.setProperty('--curtain-progress', String(drag.progress));
+      }
+
+      function resetDrag(event) {
+        if (drag?.id !== event.pointerId) return;
+        drag = null;
+        stage.classList.remove('dragging');
+        stage.style.removeProperty('--curtain-progress');
+      }
+
+      trigger.addEventListener('click', openCurtain);
+      stage.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0 || trigger.contains(event.target) ||
+            stage.classList.contains('open')) return;
+
+        drag = {
+          id: event.pointerId,
+          x: event.clientX,
+          y: event.clientY,
+          travel: stage.clientWidth * .55,
+          started: false,
+          progress: 0,
+        };
+        stage.setPointerCapture(event.pointerId);
+      });
+      stage.addEventListener('pointermove', followPointer);
+      stage.addEventListener('pointerup', event => {
+        if (drag?.id !== event.pointerId) return;
+        followPointer(event);
+        if (drag.progress >= .34) {
+          openCurtain();
+        } else {
+          resetDrag(event);
+        }
+      });
+      stage.addEventListener('pointercancel', resetDrag);
+      stage.addEventListener('lostpointercapture', resetDrag);
+    })();
+  </script>
+</div>
+</body>
+</html>
